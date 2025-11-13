@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resources (MCP) - Dashboard Administrativo</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <style>
+    :root {
+      --primary-color: #4F46E5;
+      --success-color: #10B981;
+      --warning-color: #F59E0B;
+      --danger-color: #EF4444;
+      --bg-light: #F9FAFB;
+    }
+
+    /* Dark Mode Variables */
+    [data-theme="dark"] {
+      --primary-color: #6366F1;
+      --success-color: #34D399;
+      --warning-color: #FBBF24;
+      --danger-color: #F87171;
+      --bg-light: #111827;
+      --bg-card: #1F2937;
+      --text-primary: #F9FAFB;
+      --text-secondary: #D1D5DB;
+      --border-color: #374151;
+    }
+
+    body {
+      background-color: var(--bg-light);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* Navbar Styles */
+    .navbar {
+      background: white;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      padding: 16px 0;
+    }
+
+    [data-theme="dark"] .navbar {
+      background: var(--bg-card);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--primary-color) !important;
+      display: flex;
+      align-items: center;
+    }
+
+    [data-theme="dark"] .navbar-brand {
+      color: var(--text-primary) !important;
+    }
+
+    .navbar-brand i {
+      font-size: 28px;
+      margin-right: 8px;
+    }
+
+    [data-theme="dark"] .navbar-toggler {
+      border-color: var(--border-color);
+    }
+
+    [data-theme="dark"] .navbar-toggler-icon {
+      filter: invert(1);
+    }
+
+    .nav-link {
+      color: #6B7280;
+      font-weight: 500;
+      padding: 8px 16px !important;
+      border-radius: 8px;
+      transition: all 0.3s;
+    }
+
+    [data-theme="dark"] .nav-link {
+      color: var(--text-secondary);
+    }
+
+    .nav-link:hover {
+      background: var(--bg-light);
+      color: var(--primary-color);
+    }
+
+    [data-theme="dark"] .nav-link:hover {
+      background: #374151;
+      color: #6366F1;
+    }
+
+    .nav-link.active {
+      background: var(--primary-color);
+      color: white !important;
+    }
+
+    .user-section {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .user-name {
+      font-weight: 600;
+      color: #1F2937;
+      font-size: 14px;
+    }
+
+    [data-theme="dark"] .user-name {
+      color: var(--text-primary);
+    }
+
+    .btn-logout {
+      background: #FEE2E2;
+      color: var(--danger-color);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.3s;
+    }
+
+    .btn-logout:hover {
+      background: var(--danger-color);
+      color: white;
+    }
+
+    /* Main Content */
+    .main-content {
+      padding: 40px 0;
+    }
+
+    .page-header {
+      margin-bottom: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .page-title {
+      font-size: 32px;
+      font-weight: 700;
+      color: #1F2937;
+    }
+
+    [data-theme="dark"] .page-title {
+      color: var(--text-primary);
+    }
+
+    .btn-primary {
+      background: var(--primary-color);
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .btn-primary:hover {
+      background: #4338CA;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+    }
+
+    /* Controls Section */
+    .controls-section {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    [data-theme="dark"] .controls-section {
+      background: var(--bg-card);
+    }
+
+    .search-filter-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .form-control,
+    .form-select {
+      padding: 12px 16px;
+      border: 2px solid #E5E7EB;
+      border-radius: 8px;
+      transition: all 0.3s;
+    }
+
+    [data-theme="dark"] .form-control,
+    [data-theme="dark"] .form-select {
+      background: #111827;
+      border-color: var(--border-color);
+      color: var(--text-primary);
+    }
+
+    [data-theme="dark"] .form-control::placeholder {
+      color: #6B7280;
+    }
+
+    [data-theme="dark"] .form-select option {
+      background: #111827;
+      color: var(--text-primary);
+    }
+
+    [data-theme="dark"] .form-select {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23D1D5DB' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    }
+
+    [data-theme="dark"] .form-control:focus,
+    [data-theme="dark"] .form-select:focus {
+      background: #111827;
+      color: var(--text-primary);
+    }
+
+    .input-group-text {
+      background: white;
+      border: 2px solid #E5E7EB;
+      border-right: none;
+    }
+
+    .input-group .form-control {
+      border-left: none;
+    }
+
+    [data-theme="dark"] .input-group-text {
+      background: #111827 !important;
+      border-color: var(--border-color) !important;
+      color: var(--text-secondary) !important;
+    }
+
+    [data-theme="dark"] .input-group .form-control {
+      border-left: none;
+    }
+
+    /* Table Section */
+    .table-section {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      overflow-x: auto;
+    }
+
+    [data-theme="dark"] .table-section {
+      background: var(--bg-card);
+    }
+
+    .table {
+      margin-bottom: 0;
+    }
+
+    [data-theme="dark"] .table {
+      color: var(--text-primary);
+    }
+
+    .table thead th {
+      background: var(--bg-light);
+      color: #374151;
+      font-weight: 600;
+      border: none;
+      padding: 16px;
+      white-space: nowrap;
+    }
+
+    [data-theme="dark"] .table thead th {
+      background: #111827;
+      color: var(--text-primary);
+    }
+
+    .table tbody td {
+      padding: 16px;
+      vertical-align: middle;
+      border-color: #F3F4F6;
+    }
+
+    [data-theme="dark"] .table tbody td {
+      border-color: var(--border-color);
+      color: var(--text-primary);
+    }
+
+    .table tbody tr {
+      transition: all 0.3s;
+    }
+
+    .table tbody tr:hover {
+      background: var(--bg-light);
+    }
+
+    [data-theme="dark"] .table tbody tr:hover {
+      background: #374151 !important;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 14px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .btn-info {
+      background: #DBEAFE;
+      color: #1E40AF;
+      border: none;
+    }
+
+    .btn-info:hover {
+      background: #3B82F6;
+      color: white;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #6B7280;
+    }
+
+    [data-theme="dark"] .empty-state {
+      color: var(--text-secondary);
+    }
+
+    .empty-state i {
+      font-size: 64px;
+      margin-bottom: 16px;
+      opacity: 0.5;
+    }
+
+    /* Modal Styles */
+    .modal-content {
+      border: none;
+      border-radius: 16px;
+    }
+
+    [data-theme="dark"] .modal-content {
+      background: var(--bg-card);
+    }
+
+    .modal-header {
+      background: var(--bg-light);
+      border: none;
+      padding: 24px;
+      border-radius: 16px 16px 0 0;
+    }
+
+    [data-theme="dark"] .modal-header {
+      background: #111827;
+    }
+
+    .modal-title {
+      font-weight: 700;
+      color: #1F2937;
+    }
+
+    [data-theme="dark"] .modal-title {
+      color: var(--text-primary);
+    }
+
+    .modal-body {
+      padding: 24px;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+
+    [data-theme="dark"] .modal-body {
+      background: var(--bg-card);
+    }
+
+    [data-theme="dark"] .form-label {
+      color: var(--text-primary);
+    }
+
+    .modal-footer {
+      border: none;
+      padding: 24px;
+    }
+
+    [data-theme="dark"] .modal-footer {
+      background: var(--bg-card);
+    }
+
+    [data-theme="dark"] .btn-close {
+      filter: invert(1);
+    }
+
+    [data-theme="dark"] .btn-secondary {
+      background: #374151;
+      border-color: #4B5563;
+      color: var(--text-primary);
+    }
+
+    [data-theme="dark"] .btn-secondary:hover {
+      background: #4B5563;
+    }
+
+    [data-theme="dark"] .text-muted {
+      color: var(--text-secondary) !important;
+    }
+
+    /* Details Modal */
+    .detail-section {
+      margin-bottom: 24px;
+    }
+
+    .detail-label {
+      font-weight: 600;
+      color: #6B7280;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    [data-theme="dark"] .detail-label {
+      color: var(--text-secondary);
+    }
+
+    .detail-value {
+      color: #1F2937;
+      font-size: 16px;
+      padding: 12px;
+      background: var(--bg-light);
+      border-radius: 8px;
+      word-wrap: break-word;
+    }
+
+    [data-theme="dark"] .detail-value {
+      color: var(--text-primary);
+      background: #111827;
+    }
+
+    .uri-value {
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      color: #059669;
+    }
+
+    [data-theme="dark"] .uri-value {
+      color: #34D399;
+    }
+
+    .param-badge {
+      display: inline-block;
+      padding: 8px 12px;
+      background: var(--bg-light);
+      border-radius: 8px;
+      margin: 4px;
+      font-size: 14px;
+    }
+
+    [data-theme="dark"] .param-badge {
+      background: #111827;
+    }
+
+    .param-badge strong {
+      color: var(--primary-color);
+    }
+
+    .param-badge .badge {
+      margin-left: 8px;
+    }
+
+    /* Theme Toggle */
+    .theme-toggle-nav {
+      background: transparent;
+      border: 2px solid #E5E7EB;
+      border-radius: 20px;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      color: #6B7280;
+      margin-right: 12px;
+    }
+
+    [data-theme="dark"] .theme-toggle-nav {
+      border-color: #4B5563;
+      color: #D1D5DB;
+    }
+
+    .theme-toggle-nav:hover {
+      background: var(--bg-light);
+      color: var(--primary-color);
+      transform: translateY(-1px);
+    }
+
+    [data-theme="dark"] .theme-toggle-nav:hover {
+      background: #374151;
+    }
+
+    /* Toast Container */
+    .toast-container {
+      position: fixed;
+      top: 100px;
+      right: 20px;
+      z-index: 9999;
+    }
+
+    .toast {
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    [data-theme="dark"] .toast {
+      background: var(--bg-card);
+      color: var(--text-primary);
+    }
+
+    [data-theme="dark"] .toast-body {
+      color: var(--text-primary);
+    }
+
+    .toast-header {
+      border: none;
+      border-radius: 12px 12px 0 0;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .search-filter-row {
+        flex-direction: column;
+      }
+
+      .search-box {
+        width: 100%;
+      }
+
+      .table-section {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html">
+        <i class="bi bi-speedometer2"></i>
+        Dashboard Admin
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">
+              <i class="bi bi-house-door me-1"></i> Home
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="usuarios.html">
+              <i class="bi bi-people me-1"></i> Usuários
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="prompts.html">
+              <i class="bi bi-code-square me-1"></i> Prompts
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="resources.html">
+              <i class="bi bi-server me-1"></i> Resources (MCP)
+            </a>
+          </li>
+        </ul>
+        <div class="user-section">
+          <button class="theme-toggle-nav" onclick="toggleTheme()" title="Alternar tema">
+            <i class="bi bi-sun-fill" id="themeIcon"></i>
+          </button>
+          <span class="user-name">
+            <i class="bi bi-person-circle me-1"></i>
+            <span id="userName">Admin</span>
+          </span>
+          <button class="btn btn-logout" onclick="logout()">
+            <i class="bi bi-box-arrow-right me-1"></i> Sair
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="main-content" style="margin-top: 80px;">
+    <div class="container-fluid">
+      <div class="page-header">
+        <h1 class="page-title">
+          <i class="bi bi-server me-2"></i>
+          Resources (MCP)
+        </h1>
+      </div>
+
+      <!-- Controls Section -->
+      <div class="controls-section">
+        <div class="search-filter-row">
+          <div class="search-box">
+            <div class="input-group">
+              <span class="input-group-text">
+                <i class="bi bi-search"></i>
+              </span>
+              <input type="text" class="form-control" id="searchInput"
+                placeholder="Buscar por nome, descrição ou URI...">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table Section -->
+      <div class="table-section">
+        <table class="table" id="resourcesTable">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Descrição</th>
+              <th>URI</th>
+              <th style="text-align: center;">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="resourcesTableBody">
+            <!-- Resources will be loaded here -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Details Modal -->
+  <div class="modal fade" id="detailsModal" tabindex="-1" aria-labelledby="detailsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="detailsModalLabel">
+            <i class="bi bi-eye me-2"></i>
+            Detalhes do Resource
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="detail-section">
+            <div class="detail-label">
+              <i class="bi bi-tag me-1"></i> Nome
+            </div>
+            <div class="detail-value" id="detailName"></div>
+          </div>
+
+          <div class="detail-section">
+            <div class="detail-label">
+              <i class="bi bi-card-text me-1"></i> Descrição
+            </div>
+            <div class="detail-value" id="detailDescription"></div>
+          </div>
+
+          <div class="detail-section">
+            <div class="detail-label">
+              <i class="bi bi-link-45deg me-1"></i> URI
+            </div>
+            <div class="detail-value uri-value" id="detailUri"></div>
+          </div>
+
+          <div class="detail-section" id="detailParametersSection">
+            <div class="detail-label">
+              <i class="bi bi-sliders me-1"></i> Parâmetros
+            </div>
+            <div id="detailParameters"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="bi bi-x-circle me-1"></i> Fechar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container">
+    <div class="toast align-items-center" role="alert" aria-live="assertive" aria-atomic="true" id="successToast">
+      <div class="d-flex">
+        <div class="toast-body">
+          <i class="bi bi-check-circle-fill text-success me-2"></i>
+          <span id="toastMessage"></span>
+        </div>
+        <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- HTMX -->
+  <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+
+  <script>
+    // Theme Management
+    function initTheme() {
+      const savedTheme = localStorage.getItem('theme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      updateThemeIcon(savedTheme);
+    }
+
+    function toggleTheme() {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      updateThemeIcon(newTheme);
+    }
+
+    function updateThemeIcon(theme) {
+      const icon = document.getElementById('themeIcon');
+      if (theme === 'dark') {
+        icon.className = 'bi bi-moon-stars-fill';
+      } else {
+        icon.className = 'bi bi-sun-fill';
+      }
+    }
+
+    let resources = [];
+
+    // Check authentication
+    function checkAuth() {
+      const session = localStorage.getItem('userSession');
+      if (!session) {
+        window.location.href = 'login.html';
+        return null;
+      }
+
+      const sessionData = JSON.parse(session);
+      if (!sessionData.loggedIn) {
+        window.location.href = 'login.html';
+        return null;
+      }
+
+      return sessionData;
+    }
+
+    // Logout function
+    function logout() {
+      localStorage.removeItem('userSession');
+      window.location.href = 'login.html';
+    }
+
+    // Load resources from localStorage
+    function loadResources() {
+      const stored = localStorage.getItem('mcpResources');
+      if (stored) {
+        resources = JSON.parse(stored);
+      } else {
+        // Initialize with sample data
+        resources = [
+          {
+            id: 1,
+            nome: "User Database",
+            descricao: "Acesso aos dados de usuários no banco de dados principal",
+            uri: "mcp://database/users",
+            parametros: [
+              { nome: "userId", descricao: "ID do usuário", requerido: false, tipo: "string", valorPadrao: "" },
+              { nome: "limit", descricao: "Limite de resultados", requerido: false, tipo: "int", valorPadrao: "10" },
+              { nome: "offset", descricao: "Offset para paginação", requerido: false, tipo: "int", valorPadrao: "0" }
+            ]
+          },
+          {
+            id: 2,
+            nome: "File System",
+            descricao: "Acesso ao sistema de arquivos do servidor",
+            uri: "mcp://filesystem/documents",
+            parametros: [
+              { nome: "path", descricao: "Caminho do arquivo ou diretório", requerido: true, tipo: "string", valorPadrao: "/" },
+              { nome: "recursive", descricao: "Busca recursiva", requerido: false, tipo: "boolean", valorPadrao: "false" }
+            ]
+          },
+          {
+            id: 3,
+            nome: "API Gateway",
+            descricao: "Gateway para APIs externas com autenticação",
+            uri: "mcp://api/gateway",
+            parametros: [
+              { nome: "endpoint", descricao: "Endpoint da API", requerido: true, tipo: "string", valorPadrao: "" },
+              { nome: "method", descricao: "Método HTTP", requerido: true, tipo: "string", valorPadrao: "GET" },
+              { nome: "headers", descricao: "Headers HTTP customizados", requerido: false, tipo: "object", valorPadrao: "{}" },
+              { nome: "timeout", descricao: "Timeout em segundos", requerido: false, tipo: "int", valorPadrao: "30" }
+            ]
+          },
+          {
+            id: 4,
+            nome: "Cache Store",
+            descricao: "Sistema de cache distribuído Redis",
+            uri: "mcp://cache/redis",
+            parametros: [
+              { nome: "key", descricao: "Chave do cache", requerido: true, tipo: "string", valorPadrao: "" },
+              { nome: "ttl", descricao: "Time to live em segundos", requerido: false, tipo: "int", valorPadrao: "3600" }
+            ]
+          },
+          {
+            id: 5,
+            nome: "Message Queue",
+            descricao: "Fila de mensagens para processamento assíncrono",
+            uri: "mcp://queue/rabbitmq",
+            parametros: [
+              { nome: "queue", descricao: "Nome da fila", requerido: true, tipo: "string", valorPadrao: "default" },
+              { nome: "priority", descricao: "Prioridade da mensagem", requerido: false, tipo: "int", valorPadrao: "0" },
+              { nome: "persistent", descricao: "Mensagem persistente", requerido: false, tipo: "boolean", valorPadrao: "true" }
+            ]
+          }
+        ];
+        saveResources();
+      }
+      return resources;
+    }
+
+    // Save resources to localStorage
+    function saveResources() {
+      localStorage.setItem('mcpResources', JSON.stringify(resources));
+    }
+
+    // Render resources table
+    function renderResources(filteredResources = null) {
+      const tableBody = document.getElementById('resourcesTableBody');
+      const resourcesToRender = filteredResources || resources;
+
+      if (resourcesToRender.length === 0) {
+        tableBody.innerHTML = `
+          <tr>
+            <td colspan="4">
+              <div class="empty-state">
+                <i class="bi bi-inbox"></i>
+                <p>Nenhum resource encontrado</p>
+              </div>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tableBody.innerHTML = resourcesToRender.map(resource => `
+        <tr>
+          <td><strong>${escapeHtml(resource.nome)}</strong></td>
+          <td>${escapeHtml(resource.descricao)}</td>
+          <td><code class="uri-value">${escapeHtml(resource.uri)}</code></td>
+          <td style="text-align: center; white-space: nowrap;">
+            <button class="btn btn-info btn-sm" onclick="openDetailsModal(${resource.id})" title="Ver Detalhes">
+              <i class="bi bi-eye"></i> Detalhes
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // Filter resources
+    function filterResources() {
+      const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+
+      let filtered = resources;
+
+      if (searchTerm) {
+        filtered = filtered.filter(resource =>
+          resource.nome.toLowerCase().includes(searchTerm) ||
+          resource.descricao.toLowerCase().includes(searchTerm) ||
+          resource.uri.toLowerCase().includes(searchTerm)
+        );
+      }
+
+      renderResources(filtered);
+    }
+
+    // Open details modal
+    function openDetailsModal(resourceId) {
+      const resource = resources.find(r => r.id === resourceId);
+
+      if (resource) {
+        document.getElementById('detailName').textContent = resource.nome;
+        document.getElementById('detailDescription').textContent = resource.descricao;
+        document.getElementById('detailUri').textContent = resource.uri;
+
+        const paramsContainer = document.getElementById('detailParameters');
+        if (resource.parametros && resource.parametros.length > 0) {
+          document.getElementById('detailParametersSection').style.display = 'block';
+          paramsContainer.innerHTML = resource.parametros.map(param => `
+            <div class="param-badge">
+              <strong>${escapeHtml(param.nome)}</strong>
+              <span class="badge bg-primary">${param.tipo}</span>
+              ${param.requerido ? '<span class="badge bg-danger">Requerido</span>' : '<span class="badge bg-secondary">Opcional</span>'}
+              ${param.descricao ? `<br><small class="text-muted">${escapeHtml(param.descricao)}</small>` : ''}
+              ${param.valorPadrao ? `<br><small><em>Padrão: ${escapeHtml(param.valorPadrao)}</em></small>` : ''}
+            </div>
+          `).join('');
+        } else {
+          document.getElementById('detailParametersSection').style.display = 'none';
+        }
+
+        const modal = new bootstrap.Modal(document.getElementById('detailsModal'));
+        modal.show();
+      }
+    }
+
+    // Escape HTML to prevent XSS
+    function escapeHtml(text) {
+      if (!text) return '';
+      const map = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      };
+      return text.replace(/[&<>"']/g, m => map[m]);
+    }
+
+    // Initialize
+    window.addEventListener('DOMContentLoaded', function () {
+      // Initialize theme first
+      initTheme();
+
+      // Check authentication
+      const session = checkAuth();
+      if (session) {
+        document.getElementById('userName').textContent = session.email.split('@')[0];
+      }
+
+      // Load and render resources
+      loadResources();
+      renderResources();
+
+      // Setup event listeners
+      document.getElementById('searchInput').addEventListener('input', filterResources);
+    });
+  </script>
+</body>
+
+</html>
