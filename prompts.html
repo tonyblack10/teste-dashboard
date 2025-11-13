@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompts - Dashboard Administrativo</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <style>
+    :root {
+      --primary-color: #4F46E5;
+      --success-color: #10B981;
+      --warning-color: #F59E0B;
+      --danger-color: #EF4444;
+      --bg-light: #F9FAFB;
+    }
+
+    /* Dark Mode Variables */
+    [data-theme="dark"] {
+      --primary-color: #6366F1;
+      --success-color: #34D399;
+      --warning-color: #FBBF24;
+      --danger-color: #F87171;
+      --bg-light: #111827;
+      --bg-card: #1F2937;
+      --text-primary: #F9FAFB;
+      --text-secondary: #D1D5DB;
+      --border-color: #374151;
+    }
+
+    body {
+      background-color: var(--bg-light);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* Navbar Styles */
+    .navbar {
+      background: white;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      padding: 16px 0;
+    }
+
+    [data-theme="dark"] .navbar {
+      background: var(--bg-card);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--primary-color) !important;
+      display: flex;
+      align-items: center;
+    }
+
+    [data-theme="dark"] .navbar-brand {
+      color: var(--text-primary) !important;
+    }
+
+    .navbar-brand i {
+      font-size: 28px;
+      margin-right: 8px;
+    }
+
+    [data-theme="dark"] .navbar-toggler {
+      border-color: var(--border-color);
+    }
+
+    [data-theme="dark"] .navbar-toggler-icon {
+      filter: invert(1);
+    }
+
+    .nav-link {
+      color: #6B7280;
+      font-weight: 500;
+      padding: 8px 16px !important;
+      border-radius: 8px;
+      transition: all 0.3s;
+    }
+
+    [data-theme="dark"] .nav-link {
+      color: var(--text-secondary);
+    }
+
+    .nav-link:hover {
+      background: var(--bg-light);
+      color: var(--primary-color);
+    }
+
+    [data-theme="dark"] .nav-link:hover {
+      background: #374151;
+      color: #6366F1;
+    }
+
+    .nav-link.active {
+      background: var(--primary-color);
+      color: white !important;
+    }
+
+    .user-section {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .user-name {
+      font-weight: 600;
+      color: #1F2937;
+      font-size: 14px;
+    }
+
+    [data-theme="dark"] .user-name {
+      color: var(--text-primary);
+    }
+
+    .btn-logout {
+      background: #FEE2E2;
+      color: var(--danger-color);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.3s;
+    }
+
+    .btn-logout:hover {
+      background: var(--danger-color);
+      color: white;
+    }
+
+    /* Main Content */
+    .main-content {
+      padding: 40px 0;
+    }
+
+    .page-header {
+      margin-bottom: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .page-title {
+      font-size: 32px;
+      font-weight: 700;
+      color: #1F2937;
+    }
+
+    [data-theme="dark"] .page-title {
+      color: var(--text-primary);
+    }
+
+    .btn-primary {
+      background: var(--primary-color);
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .btn-primary:hover {
+      background: #4338CA;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+    }
+
+    /* Controls Section */
+    .controls-section {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    [data-theme="dark"] .controls-section {
+      background: var(--bg-card);
+    }
+
+    .search-filter-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .form-control,
+    .form-select {
+      padding: 12px 16px;
+      border: 2px solid #E5E7EB;
+      border-radius: 8px;
+      transition: all 0.3s;
+    }
+
+    [data-theme="dark"] .form-control,
+    [data-theme="dark"] .form-select {
+      background: #111827;
+      border-color: var(--border-color);
+      color: var(--text-primary);
+    }
+
+    [data-theme="dark"] .form-control::placeholder {
+      color: #6B7280;
+    }
+
+    [data-theme="dark"] .form-select option {
+      background: #111827;
+      color: var(--text-primary);
+    }
+
+    [data-theme="dark"] .form-select {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23D1D5DB' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    }
+
+    [data-theme="dark"] .form-control:focus,
+    [data-theme="dark"] .form-select:focus {
+      background: #111827;
+      color: var(--text-primary);
+    }
+
+    .input-group-text {
+      background: white;
+      border: 2px solid #E5E7EB;
+      border-right: none;
+    }
+
+    .input-group .form-control {
+      border-left: none;
+    }
+
+    [data-theme="dark"] .input-group-text {
+      background: #111827 !important;
+      border-color: var(--border-color) !important;
+      color: var(--text-secondary) !important;
+    }
+
+    [data-theme="dark"] .input-group .form-control {
+      border-left: none;
+    }
+
+    /* Table Section */
+    .table-section {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      overflow-x: auto;
+    }
+
+    [data-theme="dark"] .table-section {
+      background: var(--bg-card);
+    }
+
+    .table {
+      margin-bottom: 0;
+    }
+
+    [data-theme="dark"] .table {
+      color: var(--text-primary);
+    }
+
+    .table thead th {
+      background: var(--bg-light);
+      color: #374151;
+      font-weight: 600;
+      border: none;
+      padding: 16px;
+      white-space: nowrap;
+    }
+
+    [data-theme="dark"] .table thead th {
+      background: #111827;
+      color: var(--text-primary);
+    }
+
+    .table tbody td {
+      padding: 16px;
+      vertical-align: middle;
+      border-color: #F3F4F6;
+    }
+
+    [data-theme="dark"] .table tbody td {
+      border-color: var(--border-color);
+      color: var(--text-primary);
+    }
+
+    .table tbody tr {
+      transition: all 0.3s;
+    }
+
+    .table tbody tr:hover {
+      background: var(--bg-light);
+    }
+
+    [data-theme="dark"] .table tbody tr:hover {
+      background: #374151 !important;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 14px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .btn-info {
+      background: #DBEAFE;
+      color: #1E40AF;
+      border: none;
+    }
+
+    .btn-info:hover {
+      background: #3B82F6;
+      color: white;
+    }
+
+    .btn-warning {
+      background: #FEF3C7;
+      color: #92400E;
+      border: none;
+    }
+
+    .btn-warning:hover {
+      background: #F59E0B;
+      color: white;
+    }
+
+    .btn-danger {
+      background: #FEE2E2;
+      color: var(--danger-color);
+      border: none;
+    }
+
+    .btn-danger:hover {
+      background: var(--danger-color);
+      color: white;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #6B7280;
+    }
+
+    [data-theme="dark"] .empty-state {
+      color: var(--text-secondary);
+    }
+
+    .empty-state i {
+      font-size: 64px;
+      margin-bottom: 16px;
+      opacity: 0.5;
+    }
+
+    /* Modal Styles */
+    .modal-content {
+      border: none;
+      border-radius: 16px;
+    }
+
+    [data-theme="dark"] .modal-content {
+      background: var(--bg-card);
+    }
+
+    .modal-header {
+      background: var(--bg-light);
+      border: none;
+      padding: 24px;
+      border-radius: 16px 16px 0 0;
+    }
+
+    [data-theme="dark"] .modal-header {
+      background: #111827;
+    }
+
+    .modal-title {
+      font-weight: 700;
+      color: #1F2937;
+    }
+
+    [data-theme="dark"] .modal-title {
+      color: var(--text-primary);
+    }
+
+    .modal-body {
+      padding: 24px;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+
+    [data-theme="dark"] .modal-body {
+      background: var(--bg-card);
+    }
+
+    [data-theme="dark"] .form-label {
+      color: var(--text-primary);
+    }
+
+    [data-theme="dark"] .invalid-feedback {
+      color: #FCA5A5;
+    }
+
+    .modal-footer {
+      border: none;
+      padding: 24px;
+    }
+
+    [data-theme="dark"] .modal-footer {
+      background: var(--bg-card);
+    }
+
+    [data-theme="dark"] .btn-close {
+      filter: invert(1);
+    }
+
+    [data-theme="dark"] .btn-secondary {
+      background: #374151;
+      border-color: #4B5563;
+      color: var(--text-primary);
+    }
+
+    [data-theme="dark"] .btn-secondary:hover {
+      background: #4B5563;
+    }
+
+    [data-theme="dark"] .text-muted {
+      color: var(--text-secondary) !important;
+    }
+
+    /* Parameters Section */
+    .parameters-container {
+      border: 2px dashed #E5E7EB;
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 8px;
+    }
+
+    [data-theme="dark"] .parameters-container {
+      border-color: var(--border-color);
+    }
+
+    .parameter-item {
+      background: var(--bg-light);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    [data-theme="dark"] .parameter-item {
+      background: #111827;
+    }
+
+    .btn-remove-param {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+    }
+
+    .btn-add-param {
+      width: 100%;
+      border: 2px dashed #D1D5DB;
+      background: transparent;
+      color: var(--primary-color);
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .btn-add-param:hover {
+      background: var(--bg-light);
+      border-color: var(--primary-color);
+    }
+
+    [data-theme="dark"] .btn-add-param {
+      border-color: #4B5563;
+      color: #6366F1;
+    }
+
+    [data-theme="dark"] .btn-add-param:hover {
+      background: #111827;
+    }
+
+    /* Markdown Editor */
+    .markdown-editor {
+      min-height: 200px;
+      font-family: 'Courier New', monospace;
+      resize: vertical;
+    }
+
+    /* Details Modal */
+    .detail-section {
+      margin-bottom: 24px;
+    }
+
+    .detail-label {
+      font-weight: 600;
+      color: #6B7280;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    [data-theme="dark"] .detail-label {
+      color: var(--text-secondary);
+    }
+
+    .detail-value {
+      color: #1F2937;
+      font-size: 16px;
+      padding: 12px;
+      background: var(--bg-light);
+      border-radius: 8px;
+    }
+
+    [data-theme="dark"] .detail-value {
+      color: var(--text-primary);
+      background: #111827;
+    }
+
+    .detail-value pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    .param-badge {
+      display: inline-block;
+      padding: 8px 12px;
+      background: var(--bg-light);
+      border-radius: 8px;
+      margin: 4px;
+      font-size: 14px;
+    }
+
+    [data-theme="dark"] .param-badge {
+      background: #111827;
+    }
+
+    .param-badge strong {
+      color: var(--primary-color);
+    }
+
+    .param-badge .badge {
+      margin-left: 8px;
+    }
+
+    /* Theme Toggle */
+    .theme-toggle-nav {
+      background: transparent;
+      border: 2px solid #E5E7EB;
+      border-radius: 20px;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      color: #6B7280;
+      margin-right: 12px;
+    }
+
+    [data-theme="dark"] .theme-toggle-nav {
+      border-color: #4B5563;
+      color: #D1D5DB;
+    }
+
+    .theme-toggle-nav:hover {
+      background: var(--bg-light);
+      color: var(--primary-color);
+      transform: translateY(-1px);
+    }
+
+    [data-theme="dark"] .theme-toggle-nav:hover {
+      background: #374151;
+    }
+
+    /* Toast Container */
+    .toast-container {
+      position: fixed;
+      top: 100px;
+      right: 20px;
+      z-index: 9999;
+    }
+
+    .toast {
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    [data-theme="dark"] .toast {
+      background: var(--bg-card);
+      color: var(--text-primary);
+    }
+
+    [data-theme="dark"] .toast-body {
+      color: var(--text-primary);
+    }
+
+    .toast-header {
+      border: none;
+      border-radius: 12px 12px 0 0;
+      font-weight: 600;
+    }
+
+    /* Form Check (checkbox/radio) dark mode */
+    [data-theme="dark"] .form-check-input {
+      background-color: #374151;
+      border-color: #4B5563;
+    }
+
+    [data-theme="dark"] .form-check-input:checked {
+      background-color: var(--primary-color);
+      border-color: var(--primary-color);
+    }
+
+    [data-theme="dark"] .form-check-label {
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 768px) {
+      .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .search-filter-row {
+        flex-direction: column;
+      }
+
+      .search-box {
+        width: 100%;
+      }
+
+      .table-section {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html">
+        <i class="bi bi-speedometer2"></i>
+        Dashboard Admin
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">
+              <i class="bi bi-house-door me-1"></i> Home
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="usuarios.html">
+              <i class="bi bi-people me-1"></i> Usuários
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="prompts.html">
+              <i class="bi bi-code-square me-1"></i> Prompts
+            </a>
+          </li>
+        </ul>
+        <div class="user-section">
+          <button class="theme-toggle-nav" onclick="toggleTheme()" title="Alternar tema">
+            <i class="bi bi-sun-fill" id="themeIcon"></i>
+          </button>
+          <span class="user-name">
+            <i class="bi bi-person-circle me-1"></i>
+            <span id="userName">Admin</span>
+          </span>
+          <button class="btn btn-logout" onclick="logout()">
+            <i class="bi bi-box-arrow-right me-1"></i> Sair
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="main-content" style="margin-top: 80px;">
+    <div class="container-fluid">
+      <div class="page-header">
+        <h1 class="page-title">
+          <i class="bi bi-code-square me-2"></i>
+          Gerenciar Prompts
+        </h1>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#promptModal" onclick="openAddModal()">
+          <i class="bi bi-plus-circle me-2"></i>
+          Adicionar Novo Prompt
+        </button>
+      </div>
+
+      <!-- Controls Section -->
+      <div class="controls-section">
+        <div class="search-filter-row">
+          <div class="search-box">
+            <div class="input-group">
+              <span class="input-group-text">
+                <i class="bi bi-search"></i>
+              </span>
+              <input type="text" class="form-control" id="searchInput" placeholder="Buscar por nome ou descrição...">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table Section -->
+      <div class="table-section">
+        <table class="table" id="promptsTable">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Descrição</th>
+              <th style="text-align: center;">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="promptsTableBody">
+            <!-- Prompts will be loaded here -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Prompt Modal (Add/Edit) -->
+  <div class="modal fade" id="promptModal" tabindex="-1" aria-labelledby="promptModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="promptModalLabel">
+            <i class="bi bi-plus-circle me-2"></i>
+            Adicionar Prompt
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="promptForm" novalidate>
+            <input type="hidden" id="promptId">
+
+            <div class="mb-3">
+              <label for="promptName" class="form-label">
+                <i class="bi bi-tag me-1"></i> Nome *
+              </label>
+              <input type="text" class="form-control" id="promptName" placeholder="Nome do prompt" required
+                minlength="3">
+              <div class="invalid-feedback">
+                O nome deve ter pelo menos 3 caracteres.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="promptDescription" class="form-label">
+                <i class="bi bi-card-text me-1"></i> Descrição *
+              </label>
+              <textarea class="form-control" id="promptDescription" rows="3"
+                placeholder="Descreva a finalidade do prompt" required minlength="10"></textarea>
+              <div class="invalid-feedback">
+                A descrição deve ter pelo menos 10 caracteres.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="promptContent" class="form-label">
+                <i class="bi bi-code-slash me-1"></i> Prompt (Markdown) *
+              </label>
+              <textarea class="form-control markdown-editor" id="promptContent"
+                placeholder="Digite o prompt com suporte a markdown..." required minlength="20"></textarea>
+              <div class="invalid-feedback">
+                O prompt deve ter pelo menos 20 caracteres.
+              </div>
+              <small class="text-muted">
+                <i class="bi bi-info-circle me-1"></i>
+                Suporta formatação Markdown: **negrito**, *itálico*, `código`, etc.
+              </small>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">
+                <i class="bi bi-sliders me-1"></i> Parâmetros
+              </label>
+              <div class="parameters-container" id="parametersContainer">
+                <!-- Parameters will be added here dynamically -->
+              </div>
+              <button type="button" class="btn btn-add-param mt-2" onclick="addParameter()">
+                <i class="bi bi-plus-circle me-2"></i>
+                Adicionar Parâmetro
+              </button>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="bi bi-x-circle me-1"></i> Cancelar
+          </button>
+          <button type="button" class="btn btn-primary" onclick="savePrompt()">
+            <i class="bi bi-check-circle me-1"></i> Salvar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Details Modal -->
+  <div class="modal fade" id="detailsModal" tabindex="-1" aria-labelledby="detailsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="detailsModalLabel">
+            <i class="bi bi-eye me-2"></i>
+            Detalhes do Prompt
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="detail-section">
+            <div class="detail-label">
+              <i class="bi bi-tag me-1"></i> Nome
+            </div>
+            <div class="detail-value" id="detailName"></div>
+          </div>
+
+          <div class="detail-section">
+            <div class="detail-label">
+              <i class="bi bi-card-text me-1"></i> Descrição
+            </div>
+            <div class="detail-value" id="detailDescription"></div>
+          </div>
+
+          <div class="detail-section">
+            <div class="detail-label">
+              <i class="bi bi-code-slash me-1"></i> Prompt
+            </div>
+            <div class="detail-value">
+              <pre id="detailPrompt"></pre>
+            </div>
+          </div>
+
+          <div class="detail-section" id="detailParametersSection">
+            <div class="detail-label">
+              <i class="bi bi-sliders me-1"></i> Parâmetros
+            </div>
+            <div id="detailParameters"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="bi bi-x-circle me-1"></i> Fechar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="deleteModalLabel">
+            <i class="bi bi-exclamation-triangle me-2 text-danger"></i>
+            Confirmar Exclusão
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>Tem certeza que deseja excluir o prompt <strong id="deletePromptName"></strong>?</p>
+          <p class="text-muted mb-0">Esta ação não pode ser desfeita.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="bi bi-x-circle me-1"></i> Cancelar
+          </button>
+          <button type="button" class="btn btn-danger" onclick="confirmDelete()">
+            <i class="bi bi-trash me-1"></i> Confirmar Exclusão
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container">
+    <div class="toast align-items-center" role="alert" aria-live="assertive" aria-atomic="true" id="successToast">
+      <div class="d-flex">
+        <div class="toast-body">
+          <i class="bi bi-check-circle-fill text-success me-2"></i>
+          <span id="toastMessage"></span>
+        </div>
+        <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- HTMX -->
+  <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+
+  <script>
+    // Theme Management
+    function initTheme() {
+      const savedTheme = localStorage.getItem('theme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      updateThemeIcon(savedTheme);
+    }
+
+    function toggleTheme() {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      updateThemeIcon(newTheme);
+    }
+
+    function updateThemeIcon(theme) {
+      const icon = document.getElementById('themeIcon');
+      if (theme === 'dark') {
+        icon.className = 'bi bi-moon-stars-fill';
+      } else {
+        icon.className = 'bi bi-sun-fill';
+      }
+    }
+
+    let prompts = [];
+    let currentPromptId = null;
+    let deletePromptId = null;
+    let parameterCounter = 0;
+
+    // Check authentication
+    function checkAuth() {
+      const session = localStorage.getItem('userSession');
+      if (!session) {
+        window.location.href = 'login.html';
+        return null;
+      }
+
+      const sessionData = JSON.parse(session);
+      if (!sessionData.loggedIn) {
+        window.location.href = 'login.html';
+        return null;
+      }
+
+      return sessionData;
+    }
+
+    // Logout function
+    function logout() {
+      localStorage.removeItem('userSession');
+      window.location.href = 'login.html';
+    }
+
+    // Load prompts from localStorage
+    function loadPrompts() {
+      const stored = localStorage.getItem('prompts');
+      if (stored) {
+        prompts = JSON.parse(stored);
+      } else {
+        // Initialize with sample data
+        prompts = [
+          {
+            id: 1,
+            nome: "Gerador de Código",
+            descricao: "Gera código em diferentes linguagens de programação",
+            prompt: "Você é um assistente especializado em programação.\n\nGere código **${linguagem}** para resolver o seguinte problema:\n\n${problema}\n\nO código deve ser **${complexidade}** e seguir as melhores práticas.",
+            parametros: [
+              { nome: "linguagem", descricao: "Linguagem de programação", requerido: true, tipo: "string", valorPadrao: "Python" },
+              { nome: "problema", descricao: "Descrição do problema", requerido: true, tipo: "string", valorPadrao: "" },
+              { nome: "complexidade", descricao: "Nível de complexidade", requerido: false, tipo: "string", valorPadrao: "simples" }
+            ]
+          },
+          {
+            id: 2,
+            nome: "Revisor de Texto",
+            descricao: "Revisa e melhora textos com foco em gramática e clareza",
+            prompt: "Revise o seguinte texto e corrija:\n- Erros gramaticais\n- Problemas de pontuação\n- Clareza e coesão\n\n**Texto:**\n${texto}\n\n**Tom desejado:** ${tom}\n**Limitar a ${limite} palavras:** ${aplicarLimite}",
+            parametros: [
+              { nome: "texto", descricao: "Texto a ser revisado", requerido: true, tipo: "string", valorPadrao: "" },
+              { nome: "tom", descricao: "Tom do texto", requerido: false, tipo: "string", valorPadrao: "formal" },
+              { nome: "aplicarLimite", descricao: "Aplicar limite de palavras", requerido: false, tipo: "boolean", valorPadrao: "false" },
+              { nome: "limite", descricao: "Limite de palavras", requerido: false, tipo: "int", valorPadrao: "100" }
+            ]
+          }
+        ];
+        savePrompts();
+      }
+      return prompts;
+    }
+
+    // Save prompts to localStorage
+    function savePrompts() {
+      localStorage.setItem('prompts', JSON.stringify(prompts));
+    }
+
+    // Render prompts table
+    function renderPrompts(filteredPrompts = null) {
+      const tableBody = document.getElementById('promptsTableBody');
+      const promptsToRender = filteredPrompts || prompts;
+
+      if (promptsToRender.length === 0) {
+        tableBody.innerHTML = `
+          <tr>
+            <td colspan="3">
+              <div class="empty-state">
+                <i class="bi bi-inbox"></i>
+                <p>Nenhum prompt encontrado</p>
+              </div>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tableBody.innerHTML = promptsToRender.map(prompt => `
+        <tr>
+          <td><strong>${escapeHtml(prompt.nome)}</strong></td>
+          <td>${escapeHtml(prompt.descricao)}</td>
+          <td style="text-align: center; white-space: nowrap;">
+            <button class="btn btn-info btn-sm me-2" onclick="openDetailsModal(${prompt.id})" title="Ver Detalhes">
+              <i class="bi bi-eye"></i>
+            </button>
+            <button class="btn btn-warning btn-sm me-2" onclick="openEditModal(${prompt.id})" title="Editar">
+              <i class="bi bi-pencil"></i>
+            </button>
+            <button class="btn btn-danger btn-sm" onclick="openDeleteModal(${prompt.id})" title="Excluir">
+              <i class="bi bi-trash"></i>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // Filter prompts
+    function filterPrompts() {
+      const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+
+      let filtered = prompts;
+
+      if (searchTerm) {
+        filtered = filtered.filter(prompt =>
+          prompt.nome.toLowerCase().includes(searchTerm) ||
+          prompt.descricao.toLowerCase().includes(searchTerm)
+        );
+      }
+
+      renderPrompts(filtered);
+    }
+
+    // Show toast
+    function showToast(message) {
+      const toastElement = document.getElementById('successToast');
+      document.getElementById('toastMessage').textContent = message;
+      const toast = new bootstrap.Toast(toastElement);
+      toast.show();
+    }
+
+    // Open add modal
+    function openAddModal() {
+      currentPromptId = null;
+      parameterCounter = 0;
+      document.getElementById('promptModalLabel').innerHTML = '<i class="bi bi-plus-circle me-2"></i> Adicionar Prompt';
+      document.getElementById('promptForm').reset();
+      document.getElementById('promptForm').classList.remove('was-validated');
+      document.getElementById('parametersContainer').innerHTML = '';
+
+      // Clear validation
+      const inputs = document.querySelectorAll('#promptForm input, #promptForm textarea, #promptForm select');
+      inputs.forEach(input => {
+        input.classList.remove('is-invalid');
+        input.classList.remove('is-valid');
+      });
+    }
+
+    // Add parameter
+    function addParameter(paramData = null) {
+      const container = document.getElementById('parametersContainer');
+      const paramId = parameterCounter++;
+
+      const paramHtml = `
+        <div class="parameter-item" id="param-${paramId}">
+          <button type="button" class="btn btn-danger btn-sm btn-remove-param" onclick="removeParameter(${paramId})">
+            <i class="bi bi-x"></i>
+          </button>
+          
+          <div class="row mb-2">
+            <div class="col-md-6">
+              <label class="form-label">Nome *</label>
+              <input type="text" class="form-control param-name" placeholder="nome_parametro" 
+                value="${paramData ? escapeHtml(paramData.nome) : ''}" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Tipo *</label>
+              <select class="form-select param-type" required>
+                <option value="">Selecione</option>
+                <option value="string" ${paramData && paramData.tipo === 'string' ? 'selected' : ''}>String</option>
+                <option value="int" ${paramData && paramData.tipo === 'int' ? 'selected' : ''}>Integer</option>
+                <option value="float" ${paramData && paramData.tipo === 'float' ? 'selected' : ''}>Float</option>
+                <option value="boolean" ${paramData && paramData.tipo === 'boolean' ? 'selected' : ''}>Boolean</option>
+                <option value="array" ${paramData && paramData.tipo === 'array' ? 'selected' : ''}>Array</option>
+                <option value="object" ${paramData && paramData.tipo === 'object' ? 'selected' : ''}>Object</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="mb-2">
+            <label class="form-label">Descrição</label>
+            <input type="text" class="form-control param-description" placeholder="Descrição do parâmetro"
+              value="${paramData ? escapeHtml(paramData.descricao) : ''}">
+          </div>
+          
+          <div class="row">
+            <div class="col-md-6">
+              <label class="form-label">Valor Padrão</label>
+              <input type="text" class="form-control param-default" placeholder="Valor padrão"
+                value="${paramData ? escapeHtml(paramData.valorPadrao) : ''}">
+            </div>
+            <div class="col-md-6 d-flex align-items-end">
+              <div class="form-check">
+                <input class="form-check-input param-required" type="checkbox" 
+                  ${paramData && paramData.requerido ? 'checked' : ''}>
+                <label class="form-check-label">
+                  Requerido
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      container.insertAdjacentHTML('beforeend', paramHtml);
+    }
+
+    // Remove parameter
+    function removeParameter(paramId) {
+      const element = document.getElementById(`param-${paramId}`);
+      if (element) {
+        element.remove();
+      }
+    }
+
+    // Get parameters from form
+    function getParametersFromForm() {
+      const parameters = [];
+      const paramItems = document.querySelectorAll('.parameter-item');
+
+      paramItems.forEach(item => {
+        const nome = item.querySelector('.param-name').value.trim();
+        const tipo = item.querySelector('.param-type').value;
+        const descricao = item.querySelector('.param-description').value.trim();
+        const valorPadrao = item.querySelector('.param-default').value.trim();
+        const requerido = item.querySelector('.param-required').checked;
+
+        if (nome && tipo) {
+          parameters.push({
+            nome,
+            descricao,
+            requerido,
+            tipo,
+            valorPadrao
+          });
+        }
+      });
+
+      return parameters;
+    }
+
+    // Open edit modal
+    function openEditModal(promptId) {
+      currentPromptId = promptId;
+      parameterCounter = 0;
+      const prompt = prompts.find(p => p.id === promptId);
+
+      if (prompt) {
+        document.getElementById('promptModalLabel').innerHTML = '<i class="bi bi-pencil me-2"></i> Editar Prompt';
+        document.getElementById('promptId').value = prompt.id;
+        document.getElementById('promptName').value = prompt.nome;
+        document.getElementById('promptDescription').value = prompt.descricao;
+        document.getElementById('promptContent').value = prompt.prompt;
+
+        // Clear and add parameters
+        document.getElementById('parametersContainer').innerHTML = '';
+        if (prompt.parametros && prompt.parametros.length > 0) {
+          prompt.parametros.forEach(param => addParameter(param));
+        }
+
+        const modal = new bootstrap.Modal(document.getElementById('promptModal'));
+        modal.show();
+      }
+    }
+
+    // Open details modal
+    function openDetailsModal(promptId) {
+      const prompt = prompts.find(p => p.id === promptId);
+
+      if (prompt) {
+        document.getElementById('detailName').textContent = prompt.nome;
+        document.getElementById('detailDescription').textContent = prompt.descricao;
+        document.getElementById('detailPrompt').textContent = prompt.prompt;
+
+        const paramsContainer = document.getElementById('detailParameters');
+        if (prompt.parametros && prompt.parametros.length > 0) {
+          document.getElementById('detailParametersSection').style.display = 'block';
+          paramsContainer.innerHTML = prompt.parametros.map(param => `
+            <div class="param-badge">
+              <strong>${escapeHtml(param.nome)}</strong>
+              <span class="badge bg-primary">${param.tipo}</span>
+              ${param.requerido ? '<span class="badge bg-danger">Requerido</span>' : ''}
+              ${param.descricao ? `<br><small class="text-muted">${escapeHtml(param.descricao)}</small>` : ''}
+              ${param.valorPadrao ? `<br><small><em>Padrão: ${escapeHtml(param.valorPadrao)}</em></small>` : ''}
+            </div>
+          `).join('');
+        } else {
+          document.getElementById('detailParametersSection').style.display = 'none';
+        }
+
+        const modal = new bootstrap.Modal(document.getElementById('detailsModal'));
+        modal.show();
+      }
+    }
+
+    // Save prompt
+    function savePrompt() {
+      const nome = document.getElementById('promptName').value.trim();
+      const descricao = document.getElementById('promptDescription').value.trim();
+      const prompt = document.getElementById('promptContent').value.trim();
+      const parametros = getParametersFromForm();
+
+      // Validate
+      let isValid = true;
+
+      if (nome.length < 3) {
+        document.getElementById('promptName').classList.add('is-invalid');
+        isValid = false;
+      } else {
+        document.getElementById('promptName').classList.remove('is-invalid');
+      }
+
+      if (descricao.length < 10) {
+        document.getElementById('promptDescription').classList.add('is-invalid');
+        isValid = false;
+      } else {
+        document.getElementById('promptDescription').classList.remove('is-invalid');
+      }
+
+      if (prompt.length < 20) {
+        document.getElementById('promptContent').classList.add('is-invalid');
+        isValid = false;
+      } else {
+        document.getElementById('promptContent').classList.remove('is-invalid');
+      }
+
+      if (!isValid) {
+        return;
+      }
+
+      // Save
+      if (currentPromptId) {
+        // Update existing prompt
+        const index = prompts.findIndex(p => p.id === currentPromptId);
+        prompts[index] = { id: currentPromptId, nome, descricao, prompt, parametros };
+        showToast('Prompt atualizado com sucesso!');
+      } else {
+        // Add new prompt
+        const newId = prompts.length > 0 ? Math.max(...prompts.map(p => p.id)) + 1 : 1;
+        prompts.push({ id: newId, nome, descricao, prompt, parametros });
+        showToast('Prompt adicionado com sucesso!');
+      }
+
+      savePrompts();
+      renderPrompts();
+      filterPrompts();
+
+      // Close modal
+      const modal = bootstrap.Modal.getInstance(document.getElementById('promptModal'));
+      modal.hide();
+    }
+
+    // Open delete modal
+    function openDeleteModal(promptId) {
+      deletePromptId = promptId;
+      const prompt = prompts.find(p => p.id === promptId);
+
+      if (prompt) {
+        document.getElementById('deletePromptName').textContent = prompt.nome;
+        const modal = new bootstrap.Modal(document.getElementById('deleteModal'));
+        modal.show();
+      }
+    }
+
+    // Confirm delete
+    function confirmDelete() {
+      if (deletePromptId) {
+        prompts = prompts.filter(p => p.id !== deletePromptId);
+        savePrompts();
+        renderPrompts();
+        filterPrompts();
+
+        showToast('Prompt excluído com sucesso!');
+
+        const modal = bootstrap.Modal.getInstance(document.getElementById('deleteModal'));
+        modal.hide();
+        deletePromptId = null;
+      }
+    }
+
+    // Escape HTML to prevent XSS
+    function escapeHtml(text) {
+      if (!text) return '';
+      const map = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      };
+      return text.replace(/[&<>"']/g, m => map[m]);
+    }
+
+    // Initialize
+    window.addEventListener('DOMContentLoaded', function () {
+      // Initialize theme first
+      initTheme();
+
+      // Check authentication
+      const session = checkAuth();
+      if (session) {
+        document.getElementById('userName').textContent = session.email.split('@')[0];
+      }
+
+      // Load and render prompts
+      loadPrompts();
+      renderPrompts();
+
+      // Setup event listeners
+      document.getElementById('searchInput').addEventListener('input', filterPrompts);
+    });
+  </script>
+</body>
+
+</html>
