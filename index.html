@@ -316,6 +316,182 @@
       }
     }
 
+    /* MCP Connection Section */
+    .mcp-connection-section {
+      background: white;
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 32px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    [data-theme="dark"] .mcp-connection-section {
+      background: var(--bg-card);
+    }
+
+    .mcp-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #1F2937;
+      margin-bottom: 16px;
+    }
+
+    [data-theme="dark"] .mcp-title {
+      color: var(--text-primary);
+    }
+
+    .mcp-description {
+      color: #6B7280;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    [data-theme="dark"] .mcp-description {
+      color: var(--text-secondary);
+    }
+
+    .config-container {
+      position: relative;
+      background: #1F2937;
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 16px;
+    }
+
+    [data-theme="dark"] .config-container {
+      background: #111827;
+    }
+
+    .config-code {
+      color: #E5E7EB;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      line-height: 1.6;
+      white-space: pre;
+      overflow-x: auto;
+      margin: 0;
+    }
+
+    .btn-copy {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-copy:hover {
+      background: #4338CA;
+      transform: translateY(-2px);
+    }
+
+    .btn-copy.copied {
+      background: var(--success-color);
+    }
+
+    .instructions-list {
+      list-style: none;
+      padding: 0;
+      margin-top: 16px;
+    }
+
+    .instructions-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid #E5E7EB;
+      display: flex;
+      align-items: start;
+      gap: 12px;
+    }
+
+    [data-theme="dark"] .instructions-list li {
+      border-color: var(--border-color);
+    }
+
+    .instructions-list li:last-child {
+      border-bottom: none;
+    }
+
+    .step-number {
+      background: var(--primary-color);
+      color: white;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .step-text {
+      flex: 1;
+      color: #374151;
+      line-height: 1.6;
+    }
+
+    [data-theme="dark"] .step-text {
+      color: var(--text-secondary);
+    }
+
+    /* IDE Tabs */
+    .ide-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid #E5E7EB;
+    }
+
+    [data-theme="dark"] .ide-tabs {
+      border-color: var(--border-color);
+    }
+
+    .ide-tab {
+      background: transparent;
+      border: none;
+      padding: 12px 24px;
+      font-weight: 600;
+      font-size: 16px;
+      color: #6B7280;
+      cursor: pointer;
+      transition: all 0.3s;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+    }
+
+    [data-theme="dark"] .ide-tab {
+      color: var(--text-secondary);
+    }
+
+    .ide-tab:hover {
+      color: var(--primary-color);
+    }
+
+    .ide-tab.active {
+      color: var(--primary-color);
+      border-bottom-color: var(--primary-color);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
     /* Theme Toggle */
     .theme-toggle-nav {
       background: transparent;
@@ -432,11 +608,11 @@
         <div class="stat-card">
           <div class="stat-header">
             <div>
-              <div class="stat-value" id="totalUsers">0</div>
-              <div class="stat-label">Total de Usuários</div>
+              <div class="stat-value" id="totalTools">0</div>
+              <div class="stat-label">Tools Disponíveis</div>
             </div>
             <div class="stat-icon primary">
-              <i class="bi bi-people-fill"></i>
+              <i class="bi bi-tools"></i>
             </div>
           </div>
         </div>
@@ -444,11 +620,11 @@
         <div class="stat-card success">
           <div class="stat-header">
             <div>
-              <div class="stat-value" id="activeUsers">0</div>
-              <div class="stat-label">Usuários Ativos</div>
+              <div class="stat-value" id="totalPrompts">0</div>
+              <div class="stat-label">Prompts Cadastrados</div>
             </div>
             <div class="stat-icon success">
-              <i class="bi bi-check-circle-fill"></i>
+              <i class="bi bi-code-square"></i>
             </div>
           </div>
         </div>
@@ -456,11 +632,11 @@
         <div class="stat-card warning">
           <div class="stat-header">
             <div>
-              <div class="stat-value" id="inactiveUsers">0</div>
-              <div class="stat-label">Usuários Inativos</div>
+              <div class="stat-value" id="totalResources">0</div>
+              <div class="stat-label">Resources (MCP)</div>
             </div>
             <div class="stat-icon warning">
-              <i class="bi bi-pause-circle-fill"></i>
+              <i class="bi bi-server"></i>
             </div>
           </div>
         </div>
@@ -468,12 +644,160 @@
         <div class="stat-card danger">
           <div class="stat-header">
             <div>
-              <div class="stat-value" id="blockedUsers">0</div>
-              <div class="stat-label">Usuários Bloqueados</div>
+              <div class="stat-value" id="totalUsers">0</div>
+              <div class="stat-label">Usuários Cadastrados</div>
             </div>
             <div class="stat-icon danger">
-              <i class="bi bi-x-circle-fill"></i>
+              <i class="bi bi-people-fill"></i>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MCP Connection Section -->
+      <div class="mcp-connection-section">
+        <h2 class="mcp-title">
+          <i class="bi bi-plug me-2"></i>
+          Como Conectar ao MCP Server
+        </h2>
+        <p class="mcp-description">
+          Configure sua IDE para se conectar a este servidor MCP (Model Context Protocol) via Streamable-HTTP e acessar
+          todas as ferramentas, recursos e prompts disponíveis.
+        </p>
+
+        <!-- IDE Tabs -->
+        <div class="ide-tabs">
+          <button class="ide-tab active" onclick="switchTab('vscode')">
+            <i class="bi bi-code-slash me-2"></i>
+            VS Code
+          </button>
+          <button class="ide-tab" onclick="switchTab('intellij')">
+            <i class="bi bi-braces me-2"></i>
+            IntelliJ IDEA
+          </button>
+        </div>
+
+        <!-- VS Code Tab -->
+        <div id="vscode-tab" class="tab-content active">
+          <h3 class="mcp-title" style="font-size: 18px; margin-top: 24px;">
+            <i class="bi bi-list-ol me-2"></i>
+            Instruções para VS Code
+          </h3>
+          <ul class="instructions-list">
+            <li>
+              <span class="step-number">1</span>
+              <span class="step-text">Instale a extensão <strong>"MCP Client"</strong> ou <strong>"Continue"</strong> no
+                VS Code</span>
+            </li>
+            <li>
+              <span class="step-number">2</span>
+              <span class="step-text">Abra as configurações do VS Code (<code>Ctrl+,</code> ou
+                <code>Cmd+,</code>)</span>
+            </li>
+            <li>
+              <span class="step-number">3</span>
+              <span class="step-text">Busque por "MCP" nas configurações</span>
+            </li>
+            <li>
+              <span class="step-number">4</span>
+              <span class="step-text">Adicione a configuração JSON abaixo no arquivo <code>settings.json</code></span>
+            </li>
+            <li>
+              <span class="step-number">5</span>
+              <span class="step-text">Recarregue o VS Code (<code>Ctrl+Shift+P</code> > "Reload Window")</span>
+            </li>
+          </ul>
+
+          <h3 class="mcp-title" style="font-size: 18px; margin-top: 32px;">
+            <i class="bi bi-file-code me-2"></i>
+            Configuração JSON (VS Code)
+          </h3>
+          <div class="config-container">
+            <button class="btn-copy" onclick="copyConfig('vscode')" id="copyBtnVscode">
+              <i class="bi bi-clipboard"></i>
+              <span id="copyTextVscode">Copiar</span>
+            </button>
+            <pre class="config-code" id="configCodeVscode">{
+  "mcp.servers": {
+    "dashboard-mcp": {
+      "type": "streamable-http",
+      "url": "https://meumcp.com",
+      "headers": {
+        "Authorization": "Bearer YOUR_API_KEY_HERE"
+      }
+    }
+  }
+}</pre>
+          </div>
+        </div>
+
+        <!-- IntelliJ Tab -->
+        <div id="intellij-tab" class="tab-content">
+          <h3 class="mcp-title" style="font-size: 18px; margin-top: 24px;">
+            <i class="bi bi-list-ol me-2"></i>
+            Instruções para IntelliJ IDEA
+          </h3>
+          <ul class="instructions-list">
+            <li>
+              <span class="step-number">1</span>
+              <span class="step-text">Instale o plugin <strong>"MCP Integration"</strong> ou <strong>"AI
+                  Assistant"</strong> na IDE</span>
+            </li>
+            <li>
+              <span class="step-number">2</span>
+              <span class="step-text">Vá em <code>File > Settings > Tools > MCP</code> (Windows/Linux) ou
+                <code>IntelliJ IDEA > Preferences > Tools > MCP</code> (macOS)</span>
+            </li>
+            <li>
+              <span class="step-number">3</span>
+              <span class="step-text">Clique em "Add Server" ou "+"</span>
+            </li>
+            <li>
+              <span class="step-number">4</span>
+              <span class="step-text">Selecione o tipo <strong>"HTTP/Streamable"</strong></span>
+            </li>
+            <li>
+              <span class="step-number">5</span>
+              <span class="step-text">Cole a URL: <code>https://meumcp.com</code></span>
+            </li>
+            <li>
+              <span class="step-number">6</span>
+              <span class="step-text">Adicione o cabeçalho de autorização se necessário</span>
+            </li>
+            <li>
+              <span class="step-number">7</span>
+              <span class="step-text">Clique em "Test Connection" para verificar</span>
+            </li>
+            <li>
+              <span class="step-number">8</span>
+              <span class="step-text">Salve e reinicie a IDE</span>
+            </li>
+          </ul>
+
+          <h3 class="mcp-title" style="font-size: 18px; margin-top: 32px;">
+            <i class="bi bi-file-code me-2"></i>
+            Configuração JSON (IntelliJ IDEA)
+          </h3>
+          <div class="config-container">
+            <button class="btn-copy" onclick="copyConfig('intellij')" id="copyBtnIntellij">
+              <i class="bi bi-clipboard"></i>
+              <span id="copyTextIntellij">Copiar</span>
+            </button>
+            <pre class="config-code" id="configCodeIntellij">{
+  "mcpServers": [
+    {
+      "name": "dashboard-mcp",
+      "type": "streamable-http",
+      "url": "https://meumcp.com",
+      "authentication": {
+        "type": "bearer",
+        "token": "YOUR_API_KEY_HERE"
+      },
+      "timeout": 30000,
+      "retries": 3
+    }
+  ]
+}</pre>
           </div>
         </div>
       </div>
@@ -577,12 +901,68 @@
       };
     }
 
+    // Get MCP statistics
+    function getMCPStatistics() {
+      const tools = JSON.parse(localStorage.getItem('mcpTools') || '[]');
+      const prompts = JSON.parse(localStorage.getItem('prompts') || '[]');
+      const resources = JSON.parse(localStorage.getItem('mcpResources') || '[]');
+      const users = JSON.parse(localStorage.getItem('users') || '[]');
+
+      return {
+        tools: tools.length,
+        prompts: prompts.length,
+        resources: resources.length,
+        users: users.length
+      };
+    }
+
     // Update statistics display
     function updateStatistics(stats) {
-      document.getElementById('totalUsers').textContent = stats.total;
-      document.getElementById('activeUsers').textContent = stats.active;
-      document.getElementById('inactiveUsers').textContent = stats.inactive;
-      document.getElementById('blockedUsers').textContent = stats.blocked;
+      document.getElementById('totalTools').textContent = stats.tools;
+      document.getElementById('totalPrompts').textContent = stats.prompts;
+      document.getElementById('totalResources').textContent = stats.resources;
+      document.getElementById('totalUsers').textContent = stats.users;
+    }
+
+    // Copy configuration to clipboard
+    function copyConfig(ide) {
+      const configCodeId = ide === 'intellij' ? 'configCodeIntellij' : 'configCodeVscode';
+      const copyBtnId = ide === 'intellij' ? 'copyBtnIntellij' : 'copyBtnVscode';
+      const copyTextId = ide === 'intellij' ? 'copyTextIntellij' : 'copyTextVscode';
+
+      const configCode = document.getElementById(configCodeId).textContent;
+      const copyBtn = document.getElementById(copyBtnId);
+      const copyText = document.getElementById(copyTextId);
+
+      navigator.clipboard.writeText(configCode).then(() => {
+        copyBtn.classList.add('copied');
+        copyText.textContent = 'Copiado!';
+
+        setTimeout(() => {
+          copyBtn.classList.remove('copied');
+          copyText.textContent = 'Copiar';
+        }, 2000);
+      }).catch(err => {
+        console.error('Erro ao copiar:', err);
+        alert('Erro ao copiar a configuração. Por favor, copie manualmente.');
+      });
+    }
+
+    // Switch IDE tabs
+    function switchTab(ide) {
+      // Update tab buttons
+      const tabs = document.querySelectorAll('.ide-tab');
+      tabs.forEach(tab => tab.classList.remove('active'));
+      event.target.closest('.ide-tab').classList.add('active');
+
+      // Update tab content
+      const tabContents = document.querySelectorAll('.tab-content');
+      tabContents.forEach(content => content.classList.remove('active'));
+
+      const targetTab = document.getElementById(`${ide}-tab`);
+      if (targetTab) {
+        targetTab.classList.add('active');
+      }
     }
 
     // Get user initials
@@ -639,10 +1019,10 @@
 
       // Initialize data
       const users = initializeSampleUsers();
-      const stats = getStatistics(users);
+      const mcpStats = getMCPStatistics();
 
       // Update UI
-      updateStatistics(stats);
+      updateStatistics(mcpStats);
       displayRecentUsers(users);
     });
   </script>
