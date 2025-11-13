@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Usuários - Dashboard Administrativo</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <style>
+    :root {
+      --primary-color: #4F46E5;
+      --success-color: #10B981;
+      --warning-color: #F59E0B;
+      --danger-color: #EF4444;
+      --bg-light: #F9FAFB;
+    }
+
+    body {
+      background-color: var(--bg-light);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* Navbar Styles */
+    .navbar {
+      background: white;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      padding: 16px 0;
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--primary-color) !important;
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar-brand i {
+      font-size: 28px;
+      margin-right: 8px;
+    }
+
+    .nav-link {
+      color: #6B7280;
+      font-weight: 500;
+      padding: 8px 16px !important;
+      border-radius: 8px;
+      transition: all 0.3s;
+    }
+
+    .nav-link:hover {
+      background: var(--bg-light);
+      color: var(--primary-color);
+    }
+
+    .nav-link.active {
+      background: var(--primary-color);
+      color: white !important;
+    }
+
+    .user-section {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .user-name {
+      font-weight: 600;
+      color: #1F2937;
+      font-size: 14px;
+    }
+
+    .btn-logout {
+      background: #FEE2E2;
+      color: var(--danger-color);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.3s;
+    }
+
+    .btn-logout:hover {
+      background: var(--danger-color);
+      color: white;
+    }
+
+    /* Main Content */
+    .main-content {
+      padding: 40px 0;
+    }
+
+    .page-header {
+      margin-bottom: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .page-title {
+      font-size: 32px;
+      font-weight: 700;
+      color: #1F2937;
+    }
+
+    .btn-primary {
+      background: var(--primary-color);
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .btn-primary:hover {
+      background: #4338CA;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+    }
+
+    /* Controls Section */
+    .controls-section {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .search-filter-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .filter-box {
+      min-width: 200px;
+    }
+
+    .form-control,
+    .form-select {
+      padding: 12px 16px;
+      border: 2px solid #E5E7EB;
+      border-radius: 8px;
+      transition: all 0.3s;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    }
+
+    /* Table Section */
+    .table-section {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      overflow-x: auto;
+    }
+
+    .table {
+      margin-bottom: 0;
+    }
+
+    .table thead th {
+      background: var(--bg-light);
+      color: #374151;
+      font-weight: 600;
+      border: none;
+      padding: 16px;
+      white-space: nowrap;
+    }
+
+    .table tbody td {
+      padding: 16px;
+      vertical-align: middle;
+      border-color: #F3F4F6;
+    }
+
+    .table tbody tr {
+      transition: all 0.3s;
+    }
+
+    .table tbody tr:hover {
+      background: var(--bg-light);
+    }
+
+    .badge {
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .badge.bg-success {
+      background-color: #D1FAE5 !important;
+      color: #065F46;
+    }
+
+    .badge.bg-warning {
+      background-color: #FEF3C7 !important;
+      color: #92400E;
+    }
+
+    .badge.bg-danger {
+      background-color: #FEE2E2 !important;
+      color: #991B1B;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 14px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .btn-info {
+      background: #DBEAFE;
+      color: #1E40AF;
+      border: none;
+    }
+
+    .btn-info:hover {
+      background: #3B82F6;
+      color: white;
+    }
+
+    .btn-danger {
+      background: #FEE2E2;
+      color: var(--danger-color);
+      border: none;
+    }
+
+    .btn-danger:hover {
+      background: var(--danger-color);
+      color: white;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #6B7280;
+    }
+
+    .empty-state i {
+      font-size: 64px;
+      margin-bottom: 16px;
+      opacity: 0.5;
+    }
+
+    /* Modal Styles */
+    .modal-content {
+      border: none;
+      border-radius: 16px;
+    }
+
+    .modal-header {
+      background: var(--bg-light);
+      border: none;
+      padding: 24px;
+      border-radius: 16px 16px 0 0;
+    }
+
+    .modal-title {
+      font-weight: 700;
+      color: #1F2937;
+    }
+
+    .modal-body {
+      padding: 24px;
+    }
+
+    .modal-footer {
+      border: none;
+      padding: 24px;
+    }
+
+    /* Toast Container */
+    .toast-container {
+      position: fixed;
+      top: 100px;
+      right: 20px;
+      z-index: 9999;
+    }
+
+    .toast {
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    .toast-header {
+      border: none;
+      border-radius: 12px 12px 0 0;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .search-filter-row {
+        flex-direction: column;
+      }
+
+      .search-box,
+      .filter-box {
+        width: 100%;
+      }
+
+      .table-section {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html">
+        <i class="bi bi-speedometer2"></i>
+        Dashboard Admin
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">
+              <i class="bi bi-house-door me-1"></i> Home
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="usuarios.html">
+              <i class="bi bi-people me-1"></i> Usuários
+            </a>
+          </li>
+        </ul>
+        <div class="user-section">
+          <span class="user-name">
+            <i class="bi bi-person-circle me-1"></i>
+            <span id="userName">Admin</span>
+          </span>
+          <button class="btn btn-logout" onclick="logout()">
+            <i class="bi bi-box-arrow-right me-1"></i> Sair
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="main-content" style="margin-top: 80px;">
+    <div class="container-fluid">
+      <div class="page-header">
+        <h1 class="page-title">
+          <i class="bi bi-people-fill me-2"></i>
+          Gerenciar Usuários
+        </h1>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#userModal" onclick="openAddModal()">
+          <i class="bi bi-plus-circle me-2"></i>
+          Adicionar Novo Usuário
+        </button>
+      </div>
+
+      <!-- Controls Section -->
+      <div class="controls-section">
+        <div class="search-filter-row">
+          <div class="search-box">
+            <div class="input-group">
+              <span class="input-group-text bg-white" style="border: 2px solid #E5E7EB; border-right: none;">
+                <i class="bi bi-search"></i>
+              </span>
+              <input type="text" class="form-control" id="searchInput"
+                placeholder="Buscar por nome, email ou telefone..." style="border-left: none;">
+            </div>
+          </div>
+          <div class="filter-box">
+            <select class="form-select" id="statusFilter">
+              <option value="">Todos os Status</option>
+              <option value="Ativo">Ativos</option>
+              <option value="Inativo">Inativos</option>
+              <option value="Bloqueado">Bloqueados</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table Section -->
+      <div class="table-section">
+        <table class="table" id="usersTable">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Telefone</th>
+              <th>Email</th>
+              <th>Status</th>
+              <th style="text-align: center;">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="usersTableBody">
+            <!-- Users will be loaded here -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- User Modal (Add/Edit) -->
+  <div class="modal fade" id="userModal" tabindex="-1" aria-labelledby="userModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="userModalLabel">
+            <i class="bi bi-person-plus me-2"></i>
+            Adicionar Usuário
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="userForm" novalidate>
+            <input type="hidden" id="userId">
+
+            <div class="mb-3">
+              <label for="userName" class="form-label">
+                <i class="bi bi-person me-1"></i> Nome *
+              </label>
+              <input type="text" class="form-control" id="userNameInput" placeholder="Nome completo" required
+                minlength="3">
+              <div class="invalid-feedback">
+                O nome deve ter pelo menos 3 caracteres.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="userPhone" class="form-label">
+                <i class="bi bi-telephone me-1"></i> Telefone *
+              </label>
+              <input type="tel" class="form-control" id="userPhone" placeholder="(XX) XXXXX-XXXX" required>
+              <div class="invalid-feedback">
+                Por favor, insira um telefone válido.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="userEmail" class="form-label">
+                <i class="bi bi-envelope me-1"></i> Email *
+              </label>
+              <input type="email" class="form-control" id="userEmail" placeholder="email@exemplo.com" required>
+              <div class="invalid-feedback">
+                Por favor, insira um email válido.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="userStatus" class="form-label">
+                <i class="bi bi-toggles me-1"></i> Status *
+              </label>
+              <select class="form-select" id="userStatus" required>
+                <option value="">Selecione um status</option>
+                <option value="Ativo">Ativo</option>
+                <option value="Inativo">Inativo</option>
+                <option value="Bloqueado">Bloqueado</option>
+              </select>
+              <div class="invalid-feedback">
+                Por favor, selecione um status.
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="bi bi-x-circle me-1"></i> Cancelar
+          </button>
+          <button type="button" class="btn btn-primary" onclick="saveUser()">
+            <i class="bi bi-check-circle me-1"></i> Salvar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="deleteModalLabel">
+            <i class="bi bi-exclamation-triangle me-2 text-danger"></i>
+            Confirmar Exclusão
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>Tem certeza que deseja excluir o usuário <strong id="deleteUserName"></strong>?</p>
+          <p class="text-muted mb-0">Esta ação não pode ser desfeita.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="bi bi-x-circle me-1"></i> Cancelar
+          </button>
+          <button type="button" class="btn btn-danger" onclick="confirmDelete()">
+            <i class="bi bi-trash me-1"></i> Confirmar Exclusão
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container">
+    <div class="toast align-items-center" role="alert" aria-live="assertive" aria-atomic="true" id="successToast">
+      <div class="d-flex">
+        <div class="toast-body">
+          <i class="bi bi-check-circle-fill text-success me-2"></i>
+          <span id="toastMessage"></span>
+        </div>
+        <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- HTMX -->
+  <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+
+  <script>
+    let users = [];
+    let currentUserId = null;
+    let deleteUserId = null;
+
+    // Check authentication
+    function checkAuth() {
+      const session = localStorage.getItem('userSession');
+      if (!session) {
+        window.location.href = 'login.html';
+        return null;
+      }
+
+      const sessionData = JSON.parse(session);
+      if (!sessionData.loggedIn) {
+        window.location.href = 'login.html';
+        return null;
+      }
+
+      return sessionData;
+    }
+
+    // Logout function
+    function logout() {
+      localStorage.removeItem('userSession');
+      window.location.href = 'login.html';
+    }
+
+    // Load users from localStorage
+    function loadUsers() {
+      const stored = localStorage.getItem('users');
+      if (stored) {
+        users = JSON.parse(stored);
+      }
+      return users;
+    }
+
+    // Save users to localStorage
+    function saveUsers() {
+      localStorage.setItem('users', JSON.stringify(users));
+    }
+
+    // Phone mask
+    function phoneMask(value) {
+      value = value.replace(/\D/g, '');
+      value = value.replace(/^(\d{2})(\d)/g, '($1) $2');
+      value = value.replace(/(\d)(\d{4})$/, '$1-$2');
+      return value;
+    }
+
+    // Apply phone mask on input
+    document.addEventListener('DOMContentLoaded', function () {
+      const phoneInput = document.getElementById('userPhone');
+      phoneInput.addEventListener('input', function (e) {
+        e.target.value = phoneMask(e.target.value);
+      });
+    });
+
+    // Get badge class
+    function getBadgeClass(status) {
+      switch (status) {
+        case 'Ativo': return 'bg-success';
+        case 'Inativo': return 'bg-warning';
+        case 'Bloqueado': return 'bg-danger';
+        default: return 'bg-secondary';
+      }
+    }
+
+    // Render users table
+    function renderUsers(filteredUsers = null) {
+      const tableBody = document.getElementById('usersTableBody');
+      const usersToRender = filteredUsers || users;
+
+      if (usersToRender.length === 0) {
+        tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5">
+                            <div class="empty-state">
+                                <i class="bi bi-inbox"></i>
+                                <p>Nenhum usuário encontrado</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+        return;
+      }
+
+      tableBody.innerHTML = usersToRender.map(user => `
+                <tr>
+                    <td><strong>${user.nome}</strong></td>
+                    <td>${user.telefone}</td>
+                    <td>${user.email}</td>
+                    <td><span class="badge ${getBadgeClass(user.status)}">${user.status}</span></td>
+                    <td style="text-align: center; white-space: nowrap;">
+                        <button class="btn btn-info btn-sm me-2" onclick="openEditModal(${user.id})" title="Editar">
+                            <i class="bi bi-pencil"></i>
+                        </button>
+                        <button class="btn btn-danger btn-sm" onclick="openDeleteModal(${user.id})" title="Excluir">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+    }
+
+    // Filter users
+    function filterUsers() {
+      const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+      const statusFilter = document.getElementById('statusFilter').value;
+
+      let filtered = users;
+
+      if (searchTerm) {
+        filtered = filtered.filter(user =>
+          user.nome.toLowerCase().includes(searchTerm) ||
+          user.email.toLowerCase().includes(searchTerm) ||
+          user.telefone.includes(searchTerm)
+        );
+      }
+
+      if (statusFilter) {
+        filtered = filtered.filter(user => user.status === statusFilter);
+      }
+
+      renderUsers(filtered);
+    }
+
+    // Show toast
+    function showToast(message) {
+      const toastElement = document.getElementById('successToast');
+      document.getElementById('toastMessage').textContent = message;
+      const toast = new bootstrap.Toast(toastElement);
+      toast.show();
+    }
+
+    // Open add modal
+    function openAddModal() {
+      currentUserId = null;
+      document.getElementById('userModalLabel').innerHTML = '<i class="bi bi-person-plus me-2"></i> Adicionar Usuário';
+      document.getElementById('userForm').reset();
+      document.getElementById('userForm').classList.remove('was-validated');
+
+      // Clear validation
+      const inputs = document.querySelectorAll('#userForm input, #userForm select');
+      inputs.forEach(input => {
+        input.classList.remove('is-invalid');
+        input.classList.remove('is-valid');
+      });
+    }
+
+    // Open edit modal
+    function openEditModal(userId) {
+      currentUserId = userId;
+      const user = users.find(u => u.id === userId);
+
+      if (user) {
+        document.getElementById('userModalLabel').innerHTML = '<i class="bi bi-pencil me-2"></i> Editar Usuário';
+        document.getElementById('userId').value = user.id;
+        document.getElementById('userNameInput').value = user.nome;
+        document.getElementById('userPhone').value = user.telefone;
+        document.getElementById('userEmail').value = user.email;
+        document.getElementById('userStatus').value = user.status;
+
+        const modal = new bootstrap.Modal(document.getElementById('userModal'));
+        modal.show();
+      }
+    }
+
+    // Validate email
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    // Save user
+    function saveUser() {
+      const form = document.getElementById('userForm');
+      const nome = document.getElementById('userNameInput').value.trim();
+      const telefone = document.getElementById('userPhone').value.trim();
+      const email = document.getElementById('userEmail').value.trim();
+      const status = document.getElementById('userStatus').value;
+
+      // Validate
+      let isValid = true;
+
+      if (nome.length < 3) {
+        document.getElementById('userNameInput').classList.add('is-invalid');
+        isValid = false;
+      } else {
+        document.getElementById('userNameInput').classList.remove('is-invalid');
+      }
+
+      if (!telefone || telefone.length < 14) {
+        document.getElementById('userPhone').classList.add('is-invalid');
+        isValid = false;
+      } else {
+        document.getElementById('userPhone').classList.remove('is-invalid');
+      }
+
+      if (!isValidEmail(email)) {
+        document.getElementById('userEmail').classList.add('is-invalid');
+        isValid = false;
+      } else {
+        document.getElementById('userEmail').classList.remove('is-invalid');
+      }
+
+      if (!status) {
+        document.getElementById('userStatus').classList.add('is-invalid');
+        isValid = false;
+      } else {
+        document.getElementById('userStatus').classList.remove('is-invalid');
+      }
+
+      if (!isValid) {
+        return;
+      }
+
+      // Save
+      if (currentUserId) {
+        // Update existing user
+        const index = users.findIndex(u => u.id === currentUserId);
+        users[index] = { id: currentUserId, nome, telefone, email, status };
+        showToast('Usuário atualizado com sucesso!');
+      } else {
+        // Add new user
+        const newId = users.length > 0 ? Math.max(...users.map(u => u.id)) + 1 : 1;
+        users.push({ id: newId, nome, telefone, email, status });
+        showToast('Usuário adicionado com sucesso!');
+      }
+
+      saveUsers();
+      renderUsers();
+      filterUsers(); // Reapply filters
+
+      // Close modal
+      const modal = bootstrap.Modal.getInstance(document.getElementById('userModal'));
+      modal.hide();
+    }
+
+    // Open delete modal
+    function openDeleteModal(userId) {
+      deleteUserId = userId;
+      const user = users.find(u => u.id === userId);
+
+      if (user) {
+        document.getElementById('deleteUserName').textContent = user.nome;
+        const modal = new bootstrap.Modal(document.getElementById('deleteModal'));
+        modal.show();
+      }
+    }
+
+    // Confirm delete
+    function confirmDelete() {
+      if (deleteUserId) {
+        users = users.filter(u => u.id !== deleteUserId);
+        saveUsers();
+        renderUsers();
+        filterUsers(); // Reapply filters
+
+        showToast('Usuário excluído com sucesso!');
+
+        const modal = bootstrap.Modal.getInstance(document.getElementById('deleteModal'));
+        modal.hide();
+        deleteUserId = null;
+      }
+    }
+
+    // Initialize
+    window.addEventListener('DOMContentLoaded', function () {
+      // Check authentication
+      const session = checkAuth();
+      if (session) {
+        document.getElementById('userName').textContent = session.email.split('@')[0];
+      }
+
+      // Load and render users
+      loadUsers();
+      renderUsers();
+
+      // Setup event listeners
+      document.getElementById('searchInput').addEventListener('input', filterUsers);
+      document.getElementById('statusFilter').addEventListener('change', filterUsers);
+    });
+  </script>
+</body>
+
+</html>
